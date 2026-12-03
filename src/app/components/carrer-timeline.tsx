@@ -6,14 +6,6 @@ import { Card } from "@/components/ui/card";
 
 const careers = [
   {
-    period: "2027 - ",
-    company: "株式会社サイバーエージェント",
-    position: "Webフロントエンドエンジニア",
-    description:
-      "2027年4月入社予定。",
-    icon: Building2,
-  },
-  {
     period: "2024 - 現在",
     company: "青山学院大学情報メディアセンター",
     position: "学生エンジニア",
