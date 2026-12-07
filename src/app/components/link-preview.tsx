@@ -12,7 +12,9 @@ interface LinkPreviewProps {
 }
 
 const ogpFetcher = async (url: string): Promise<OgpData> => {
-  const response = await fetch(`/api/ogp?url=${encodeURIComponent(url)}`);
+  const response = await fetch(`/api/ogp?url=${encodeURIComponent(url)}`, {
+    cache: "no-store",
+  });
   if (!response.ok) {
     throw new Error("Failed to fetch OGP data");
   }
@@ -20,6 +22,10 @@ const ogpFetcher = async (url: string): Promise<OgpData> => {
   const data: OgpResponse = await response.json();
   if (!data.success || !data.ogp) {
     throw new Error(data.error || "Failed to fetch OGP data");
+  }
+
+  if (data.ogp.url !== url) {
+    throw new Error("OGP response URL does not match the requested URL");
   }
 
   return data.ogp;

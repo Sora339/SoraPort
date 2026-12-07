@@ -4,7 +4,8 @@ import { NextResponse } from "next/server";
 import { load } from "cheerio";
 import type { OgpResponse } from "@/types/ogp";
 
-const CACHE_CONTROL = "public, s-maxage=3600, stale-while-revalidate=86400";
+// Cache upstream HTML by URL, but never share the API response through a CDN.
+const CACHE_CONTROL = "private, no-store";
 
 export async function GET(request: NextRequest): Promise<NextResponse<OgpResponse>> {
   const url = request.nextUrl.searchParams.get("url");
@@ -57,6 +58,8 @@ export async function GET(request: NextRequest): Promise<NextResponse<OgpRespons
       {
         headers: {
           "Cache-Control": CACHE_CONTROL,
+          "CDN-Cache-Control": "no-store",
+          "Netlify-CDN-Cache-Control": "no-store",
         },
       },
     );
